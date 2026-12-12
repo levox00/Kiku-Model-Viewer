@@ -1,0 +1,11 @@
+research/
+models/
+.env*
+*.moc3
+*.cmo3
+*.jar
+*.log
+*.model3.json
+*.exe
+*.dll
+__pycache__/
