@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a reproducible problem with Kiku Model Viewer.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Describe the export using its file types and a public parameter ID if relevant. Keep private model bundles, textures, session files and tokens off GitHub. [Report security concerns privately](https://github.com/levox00/Kiku-Model-Viewer/security/advisories/new).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did this happen?
+      options:
+        - Opening a model or rendering
+        - Parameters, physics or playback
+        - Local API or MCP
+        - Kiku Discord Studio integration
+        - OBS Virtual Camera
+        - Installation or documentation
+        - Other or unsure
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce this?
+      description: Include the steps, the expected result and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: What was your setup?
+      description: Include the commit if known, Windows version, GPU, graphics driver and whether you used the GUI, CLI, MCP or Studio.
+  - type: textarea
+    id: example
+    attributes:
+      label: Optional example
+      description: A short redacted error message or a screenshot you can share publicly can help.

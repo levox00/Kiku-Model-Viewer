@@ -1,18 +1,26 @@
-<img src="assets/mark.svg" width="72" alt="Kiku Waifu infinity symbol">
+# <img src="assets/mark.svg" width="38" alt=""> Kiku Model Viewer
 
-# Kiku Model Viewer
+**Open a Live2D avatar on Windows, control its pose and capture transparent frames.**
+The Rust viewer runs on its own or in the background for [Kiku Discord Studio](https://github.com/levox00/Kiku).
+Use your existing Cubism runtime export. The window title is **Kiku Waifu**, as configured in [brand.json](brand.json).
 
-**Preview a local Live2D export, drive it from an AI client and send the avatar to a virtual camera.** The Rust viewer runs on its own or as a background process for Kiku Discord Studio. The display name, currently **Kiku Waifu**, comes from [brand.json](brand.json) at build time.
+[![Platform](https://img.shields.io/badge/desktop-Windows_x64-555555)](#try-it-on-windows)
+[![Control](https://img.shields.io/badge/control-API_%2B_MCP-387661)](docs/api.md#mcp)
+[![Optional output](https://img.shields.io/badge/optional-OBS_Virtual_Camera-555555)](#use-the-avatar-as-a-camera)
 
-[Kiku Discord Studio](https://github.com/levox00/Kiku) · [Kiku Waifu](https://github.com/levox00/Kiku-Waifu) · [Kiku Model Viewer](https://github.com/levox00/Kiku-Model-Viewer)
+**[Run the viewer](#try-it-on-windows)** · [API examples](docs/api.md#first-run) · [MCP setup](docs/api.md#mcp) · [Connect to Discord Studio](#connect-kiku-discord-studio) · [Ask a question](https://github.com/levox00/Kiku/discussions/categories/q-a)
 
-[Local API and MCP](docs/api.md) · [Studio setup](https://github.com/levox00/Kiku/blob/main/control/docs/KIKU_WAIFU.md) · [Previous Kotlin edition](https://github.com/levox00/Kiku-Model-Viewer/tree/legacy/kotlin)
+[![A Live2D export and control inputs feed one viewer session. Output options include a desktop preview, transparent PNGs and OBS Virtual Camera.](docs/media/viewer-flow.svg)](docs/api.md)
+
+Still preparing artwork? [Try a movement in the browser](https://levox00.github.io/Kiku-Waifu/) or [explore Kiku Waifu Creator](https://github.com/levox00/Kiku-Waifu).
 
 ## Try it on Windows
 
 Use a recent stable Rust toolchain for Windows x64, MSVC C++ build tools, a Windows SDK and a GPU with current drivers. The model renderer uses [Mocari 0.4.3](https://crates.io/crates/mocari/0.4.3) and wgpu. The desktop uses egui. Cargo downloads dependencies on the first build.
 
 ~~~powershell
+git clone https://github.com/levox00/Kiku-Model-Viewer.git
+cd Kiku-Model-Viewer
 cargo build --locked --release
 .\target\release\kiku-model-viewer.exe
 ~~~
@@ -47,3 +55,11 @@ cargo test --locked
 Use a second terminal or an MCP client to [inspect and control the session](docs/api.md). Motion playback, expressions, tracking, speech amplitude, physics, replay and capture share the same state. The API listens on loopback. Review the [privacy notes](docs/api.md#http-and-session-isolation) before exposing model data to an agent.
 
 The Windows checks covered one local export, the Studio helper, CLI, MCP, transparent frames and the OBS device. Compatibility varies by export. Per-mesh selection overlays and whole-window captures remain in the [Kotlin edition](https://github.com/levox00/Kiku-Model-Viewer/tree/legacy/kotlin). For character creation and movement planning, start with [Kiku Waifu](https://github.com/levox00/Kiku-Waifu).
+
+## Take part
+
+[Share an integration](https://github.com/levox00/Kiku/discussions/categories/show-and-tell) · [Get help](SUPPORT.md) · [Report a bug or request a feature](https://github.com/levox00/Kiku-Model-Viewer/issues/new/choose) · [Contribute](CONTRIBUTING.md)
+
+For compatibility reports, include the viewer version and whether the same behavior appears in the desktop app and the API. Keep private models, textures and session files local.
+
+[Code of conduct](CODE_OF_CONDUCT.md) · [Security reports](SECURITY.md) · [Previous Kotlin edition](https://github.com/levox00/Kiku-Model-Viewer/tree/legacy/kotlin)

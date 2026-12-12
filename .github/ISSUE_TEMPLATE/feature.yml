@@ -1,0 +1,18 @@
+name: Feature request
+description: Suggest a specific improvement to Kiku Model Viewer.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do?
+      description: For example, which control, capture or integration would help your setup?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a good result look like?
+      description: A short before and after example is helpful. Leave out model bundles, textures, session files, tokens or local paths.
+    validations:
+      required: true

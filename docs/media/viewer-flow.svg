@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="280" viewBox="0 0 1080 280" role="img" aria-labelledby="title detail">
+  <title id="title">How Kiku Model Viewer works</title>
+  <desc id="detail">The exported character and optional control commands share one local viewer session. Preview it in a window, capture transparent frames or opt in to an OBS virtual camera feed.</desc>
+  <defs>
+    <radialGradient id="light">
+      <stop stop-color="#233735"/>
+      <stop offset="1" stop-color="#101316"/>
+    </radialGradient>
+    <linearGradient id="wire">
+      <stop stop-color="#687976"/>
+      <stop offset=".5" stop-color="#a1e4d3"/>
+      <stop offset="1" stop-color="#687976"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1078" height="278" rx="20" fill="#101316" stroke="#31383b"/>
+  <ellipse cx="517" cy="140" rx="305" ry="138" fill="url(#light)"/>
+  <g fill="none" stroke="url(#wire)" stroke-width="2">
+    <path d="M296 78 C366 78 349 140 411 140 M296 204 C366 204 349 140 411 140"/>
+    <path d="M625 140 C696 140 666 58 738 58 M625 140 C684 140 675 140 738 140 M625 140 C696 140 666 222 738 222"/>
+  </g>
+  <g fill="#a5e8d9">
+    <circle cx="296" cy="78" r="4"/><circle cx="296" cy="204" r="4"/>
+    <circle cx="411" cy="140" r="5"/><circle cx="625" cy="140" r="5"/>
+    <path d="M740 58l-11-6v12z M740 140l-11-6v12z M740 222l-11-6v12z"/>
+  </g>
+  <g fill="none" stroke="#a5e8d9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M38 68l17-9 17 9-17 9z M38 77l17 9 17-9 M38 86l17 9 17-9"/>
+    <path d="M40 190l13 13-13 13 M57 216h15"/>
+    <path d="M770 43h34v23h-34z M787 66v7 M778 73h18"/>
+    <path d="M770 126h34v28h-34z M770 149l10-10 6 6 7-8 11 12"/>
+    <circle cx="780" cy="134" r="2"/>
+    <rect x="769" y="210" width="25" height="23" rx="4"/>
+    <path d="M794 218l11-6v19l-11-6z"/>
+  </g>
+  <path d="M518 106 C485 46 464 62 464 106 S485 166 518 106 S572 46 572 106 S551 166 518 106Z" transform="rotate(-27 518 106)" stroke="#f6f7f6" stroke-width="6" fill="none"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f3f6f6" font-size="24" font-weight="600">
+    <text x="97" y="73">Live2D export</text>
+    <text x="97" y="199">Control inputs</text>
+    <text x="518" y="195" text-anchor="middle" font-size="24">Kiku Model Viewer</text>
+    <text x="829" y="66">Live preview</text>
+    <text x="829" y="148">Transparent PNG</text>
+    <text x="829" y="230">OBS Virtual Camera</text>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#b3bfbe" font-size="19">
+    <text x="97" y="101">.model3.json</text>
+    <text x="97" y="227">CLI · HTTP · MCP</text>
+    <text x="518" y="224" text-anchor="middle">One local session</text>
+  </g>
+</svg>
