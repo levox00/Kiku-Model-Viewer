@@ -6,6 +6,3 @@ contact_links:
   - name: Viewer commands and MCP setup
     url: https://github.com/levox00/Kiku-Model-Viewer/blob/main/docs/api.md
     about: Check the instructions for the current main branch.
-  - name: Report a security vulnerability privately
-    url: https://github.com/levox00/Kiku-Model-Viewer/security/advisories/new
-    about: Send sensitive details to this project's maintainers through GitHub.
