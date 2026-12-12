@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="210" viewBox="0 0 1200 210" role="img" aria-labelledby="name">
+  <title id="name">Kiku Model Viewer</title>
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="210" rx="24"/></clipPath>
+    <radialGradient id="glow" cx=".84" cy=".50" r=".48" gradientTransform="translate(0 -1.05) scale(1 3.1)">
+      <stop stop-color="#8dceff" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#8dceff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade">
+      <stop offset=".67" stop-color="black"/>
+      <stop offset=".76" stop-color="white"/>
+    </linearGradient>
+    <mask id="opacity"><rect width="1200" height="210" fill="url(#fade)"/></mask>
+    <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="1" fill="#8dceff" opacity=".28"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="210" fill="#11141b"/>
+    <rect width="1200" height="210" fill="url(#glow)"/>
+    <rect width="1200" height="210" fill="url(#grid)" mask="url(#opacity)"/>
+    <g stroke="#8dceff" stroke-width="1.25" fill="none" stroke-linecap="round" mask="url(#opacity)">
+    <rect x="945" y="62" width="133" height="86" rx="7" transform="rotate(0.00 1011 105)" opacity="0.43"/>
+    <rect x="938" y="58" width="147" height="94" rx="8" transform="rotate(-0.83 1011 105)" opacity="0.42"/>
+    <rect x="931" y="54" width="161" height="102" rx="9" transform="rotate(-1.66 1011 105)" opacity="0.39"/>
+    <rect x="924" y="50" width="175" height="110" rx="10" transform="rotate(-2.49 1011 105)" opacity="0.35"/>
+    <rect x="917" y="46" width="189" height="118" rx="11" transform="rotate(-3.32 1011 105)" opacity="0.30"/>
+    <rect x="910" y="42" width="203" height="126" rx="12" transform="rotate(-4.15 1011 105)" opacity="0.25"/>
+    <rect x="903" y="38" width="217" height="134" rx="13" transform="rotate(-4.98 1011 105)" opacity="0.20"/>
+    <rect x="896" y="34" width="231" height="142" rx="14" transform="rotate(-5.81 1011 105)" opacity="0.16"/>
+    <rect x="889" y="30" width="245" height="150" rx="15" transform="rotate(-6.64 1011 105)" opacity="0.14"/>
+    <rect x="882" y="26" width="259" height="158" rx="16" transform="rotate(-7.47 1011 105)" opacity="0.12"/>
+    <rect x="875" y="22" width="273" height="166" rx="17" transform="rotate(-8.30 1011 105)" opacity="0.11"/>
+    <rect x="868" y="18" width="287" height="174" rx="18" transform="rotate(-9.13 1011 105)" opacity="0.11"/>
+    <rect x="861" y="14" width="301" height="182" rx="19" transform="rotate(-9.96 1011 105)" opacity="0.11"/>
+    <rect x="854" y="10" width="315" height="190" rx="20" transform="rotate(-10.79 1011 105)" opacity="0.11"/>
+    <rect x="847" y="6" width="329" height="198" rx="21" transform="rotate(-11.62 1011 105)" opacity="0.11"/>
+    <rect x="840" y="2" width="343" height="206" rx="22" transform="rotate(-12.45 1011 105)" opacity="0.11"/>
+    <rect x="833" y="-2" width="357" height="214" rx="23" transform="rotate(-13.28 1011 105)" opacity="0.12"/>
+    <rect x="826" y="-6" width="371" height="222" rx="24" transform="rotate(-14.11 1011 105)" opacity="0.14"/>
+    <rect x="819" y="-10" width="385" height="230" rx="25" transform="rotate(-14.94 1011 105)" opacity="0.16"/>
+    <rect x="812" y="-14" width="399" height="238" rx="26" transform="rotate(-15.77 1011 105)" opacity="0.20"/>
+    <rect x="805" y="-18" width="413" height="246" rx="27" transform="rotate(-16.60 1011 105)" opacity="0.25"/>
+    <rect x="798" y="-22" width="427" height="254" rx="28" transform="rotate(-17.43 1011 105)" opacity="0.30"/>
+    <rect x="791" y="-26" width="441" height="262" rx="29" transform="rotate(-18.26 1011 105)" opacity="0.35"/>
+    <rect x="784" y="-30" width="455" height="270" rx="30" transform="rotate(-19.09 1011 105)" opacity="0.39"/>
+    <rect x="777" y="-34" width="469" height="278" rx="31" transform="rotate(-19.92 1011 105)" opacity="0.42"/>
+    <path d="M937 72V53h24m101 0h24v19m0 66v19h-24m-101 0h-24v-19" stroke-width="3"/><path d="M1011 0v210M761 105h439" stroke-dasharray="3 7" opacity=".7"/><path d="M998 105h26m-13-13v26" stroke-width="2.5"/>
+    </g>
+    <path d="M 80.04 29.5 C 81.25 31.6 82.26 33.81 82.97 35.99 C 83.68 38.16 84.09 40.29 84.14 42.24 C 84.2 44.18 83.89 45.94 83.19 47.42 C 82.49 48.9 81.39 50.08 79.91 50.94 C 78.42 51.8 76.56 52.32 74.35 52.52 C 72.14 52.73 69.6 52.61 66.8 52.25 C 64.01 51.88 60.97 51.27 57.79 50.52 C 54.62 49.77 51.31 48.89 48.0 48.0 C 44.69 47.11 41.38 46.23 38.21 45.48 C 35.03 44.73 31.99 44.12 29.2 43.75 C 26.4 43.39 23.86 43.27 21.65 43.48 C 19.44 43.68 17.58 44.2 16.09 45.06 C 14.61 45.92 13.51 47.1 12.81 48.58 C 12.11 50.06 11.8 51.82 11.86 53.76 C 11.91 55.71 12.32 57.84 13.03 60.01 C 13.74 62.19 14.75 64.4 15.96 66.5 C 17.17 68.6 18.58 70.57 20.11 72.28 C 21.64 73.98 23.28 75.4 24.94 76.42 C 26.6 77.44 28.27 78.05 29.9 78.18 C 31.53 78.31 33.11 77.96 34.59 77.1 C 36.08 76.25 37.46 74.89 38.74 73.08 C 40.02 71.27 41.2 69.01 42.28 66.41 C 43.36 63.81 44.35 60.87 45.29 57.74 C 46.23 54.62 47.11 51.31 48.0 48.0 C 48.89 44.69 49.77 41.38 50.71 38.26 C 51.65 35.13 52.64 32.19 53.72 29.59 C 54.8 26.99 55.98 24.73 57.26 22.92 C 58.54 21.11 59.92 19.75 61.41 18.9 C 62.89 18.04 64.47 17.69 66.1 17.82 C 67.73 17.95 69.4 18.56 71.06 19.58 C 72.72 20.6 74.36 22.02 75.89 23.72 C 77.42 25.43 78.83 27.4 80.04 29.5 Z" fill="none" stroke="#8dceff" stroke-width="4.3" stroke-linejoin="round" transform="translate(37.8 37.8) scale(1.4)"/>
+    <text x="192" y="128" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-2.6" fill="#f8f8fb">Kiku Model Viewer</text>
+  </g>
+</svg>
