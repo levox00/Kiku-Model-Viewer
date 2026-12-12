@@ -16,9 +16,11 @@
 
 **Kiku Model Viewer로 Windows에서 Live2D 아바타를 여세요.** 포즈를 바꾸거나 투명 PNG를 저장하고 MCP 클라이언트로 같은 모델을 제어할 수 있습니다. 독립 실행과 [Kiku Discord Studio](https://github.com/levox00/Kiku/blob/main/docs/i18n/README.ko.md)의 백그라운드 서비스를 모두 지원합니다.
 
-[![Windows x64](https://img.shields.io/badge/desktop-Windows_x64-555555)](#windows에서-실행) [![API + MCP](https://img.shields.io/badge/control-API_%2B_MCP-387661)](../../docs/api.md#mcp) [![OBS Virtual Camera](https://img.shields.io/badge/optional-OBS_Virtual_Camera-555555)](#아바타를-카메라로-사용)
+**[Windows에서 실행](#windows에서-실행)** · [API 예제](../../docs/api.md#first-run) · [MCP 설정](../../docs/api.md#mcp) · [Kiku Discord Studio 연결](#kiku-discord-studio-연결) · [OBS](#아바타를-카메라로-사용)
 
-**[Windows에서 실행](#windows에서-실행)** · [API 예제](../../docs/api.md#first-run) · [MCP 설정](../../docs/api.md#mcp) · [Kiku Discord Studio 연결](#kiku-discord-studio-연결) · [질문하기](https://github.com/levox00/Kiku/discussions/categories/q-a)
+> **첫 투명 PNG 저장**
+>
+> 직접 내보낸 Live2D `.model3.json` 파일을 여세요. **Fit**을 누른 뒤 **Save PNG**를 선택하세요. 투명한 배경에 아바타만 보이면 성공입니다. Discord나 OBS 설정은 필요 없습니다.
 
 [![Live2D 모델과 제어 명령을 한 세션에서 처리해 미리보기, 투명 PNG 또는 OBS 가상 카메라로 출력합니다.](../../docs/media/viewer-flow.svg)](../../docs/api.md)
 
@@ -32,6 +34,12 @@ Windows x64, 안정 버전의 Rust, MSVC C++ 빌드 도구, Windows SDK, 최신 
 git clone https://github.com/levox00/Kiku-Model-Viewer.git
 cd Kiku-Model-Viewer
 cargo build --locked --release
+~~~
+
+아래 첫 명령은 모델을 불러오지 않고 `Kiku Model Viewer`와 버전을 표시합니다. 두 번째 명령은 뷰어를 엽니다.
+
+~~~powershell
+.\target\release\kiku-model-viewer.exe --version
 .\target\release\kiku-model-viewer.exe
 ~~~
 
@@ -40,6 +48,13 @@ cargo build --locked --release
 - 화면을 드래그해 이동하고 휠로 확대하거나 축소하세요. 오른쪽 버튼으로 드래그하면 시선이 바뀌고 **Fit**을 누르면 구도가 복원됩니다.
 - 파라미터를 확인하고 포즈를 적용하거나 저장된 클립과 대기 동작을 재생하세요. 지원하는 조작은 모델마다 다릅니다.
 - **Save PNG**로 배경이 투명한 이미지를 저장하세요. API로는 조작 화면이 없는 투명 프레임을 받을 수 있습니다.
+
+<details>
+<summary>모델이 안 보이거나 포즈가 그대로인가요?</summary>
+
+텍스처와 `.moc3`는 내보낸 파일에 지정된 경로에 두세요. 포즈를 적용하기 전에 [모델의 파라미터 ID와 값의 범위](../../docs/api.md#first-run)를 확인하세요.
+
+</details>
 
 ## Kiku Discord Studio 연결
 
@@ -56,12 +71,20 @@ Discord에서 로컬 영상을 공유하는 시점은 직접 정합니다. NV12 
 
 ## 개발
 
+~~~powershell
+cargo test --locked
+~~~
+
+<details>
+<summary>백그라운드 세션 시작</summary>
+
 예제 경로를 모델 경로로 바꾸세요. 다른 터미널이나 MCP 클라이언트에서 [세션을 확인](../../docs/api.md)하세요. API는 루프백 주소에서 수신합니다. 에이전트에게 데이터를 제공하기 전에 모델 식별자와 권한을 확인하세요.
 
 ~~~powershell
-cargo test --locked
 .\target\release\kiku-model-viewer.exe start .\models\Example.model3.json --session preview --service
 ~~~
+
+</details>
 
 [API 예제](../../docs/api.md#first-run) · [MCP 설정](../../docs/api.md#mcp) · [개인정보 및 세션](../../docs/api.md#http-and-session-isolation)
 

@@ -16,9 +16,11 @@
 
 **Kiku Model Viewer ouvre votre avatar Live2D sous Windows.** Ajustez sa pose, enregistrez un PNG transparent ou pilotez le même modèle depuis un client MCP. La visionneuse fonctionne seule ou comme service pour [Kiku Discord Studio](https://github.com/levox00/Kiku/blob/main/docs/i18n/README.fr.md).
 
-[![Windows x64](https://img.shields.io/badge/desktop-Windows_x64-555555)](#essayer-sous-windows) [![API + MCP](https://img.shields.io/badge/control-API_%2B_MCP-387661)](../../docs/api.md#mcp) [![OBS Virtual Camera](https://img.shields.io/badge/optional-OBS_Virtual_Camera-555555)](#utiliser-lavatar-comme-caméra)
+**[Essayer sous Windows](#essayer-sous-windows)** · [Exemples pour l’API](../../docs/api.md#first-run) · [Configurer MCP](../../docs/api.md#mcp) · [Relier Kiku Discord Studio](#relier-kiku-discord-studio) · [OBS](#utiliser-lavatar-comme-caméra)
 
-**[Essayer sous Windows](#essayer-sous-windows)** · [Exemples pour l’API](../../docs/api.md#first-run) · [Configurer MCP](../../docs/api.md#mcp) · [Relier Kiku Discord Studio](#relier-kiku-discord-studio) · [Questions](https://github.com/levox00/Kiku/discussions/categories/q-a)
+> **Premier PNG transparent**
+>
+> Ouvrez le fichier `.model3.json` de votre export Live2D. Cliquez sur **Fit** puis sur **Save PNG**. L’image doit montrer uniquement l’avatar sur fond transparent. Vous pouvez faire cet essai sans Discord ni OBS.
 
 [![Le modèle Live2D et les commandes partagent une session pour l’aperçu, les PNG transparents et la caméra virtuelle OBS.](../../docs/media/viewer-flow.svg)](../../docs/api.md)
 
@@ -32,6 +34,12 @@ Utilisez Windows x64, Rust stable, les outils de compilation C++ de MSVC, le SDK
 git clone https://github.com/levox00/Kiku-Model-Viewer.git
 cd Kiku-Model-Viewer
 cargo build --locked --release
+~~~
+
+La première commande affiche `Kiku Model Viewer` et sa version sans charger de modèle. La seconde ouvre la visionneuse.
+
+~~~powershell
+.\target\release\kiku-model-viewer.exe --version
 .\target\release\kiku-model-viewer.exe
 ~~~
 
@@ -40,6 +48,13 @@ Cliquez sur **Open model** et choisissez un fichier `.model3.json` local que vou
 - Faites glisser pour déplacer la vue, utilisez la molette pour zoomer et faites glisser avec le bouton droit pour orienter le regard. **Fit** rétablit le cadrage.
 - Consultez les paramètres, appliquez une pose, lancez un clip ou activez l’animation au repos. Les commandes dépendent du modèle.
 - **Save PNG** enregistre une image sur fond transparent. Les clients de l’API peuvent récupérer des images transparentes sans les commandes à l’écran.
+
+<details>
+<summary>Le modèle est absent ou la pose ne change pas ?</summary>
+
+Conservez les textures et le fichier `.moc3` aux emplacements indiqués dans l’export. [Vérifiez les identifiants et les plages des paramètres](../../docs/api.md#first-run) avant d’appliquer une pose.
+
+</details>
 
 ## Relier Kiku Discord Studio
 
@@ -56,12 +71,20 @@ Vous décidez quand partager l’image locale dans Discord. Le flux NV12 a un fo
 
 ## Développement
 
+~~~powershell
+cargo test --locked
+~~~
+
+<details>
+<summary>Ouvrir une session en arrière-plan</summary>
+
 Remplacez le chemin de l’exemple par celui de votre export. [Inspectez la session](../../docs/api.md) depuis un second terminal ou un client MCP. L’API écoute sur l’adresse de bouclage. Vérifiez l’identité du modèle et les droits avant de transmettre des données à un agent.
 
 ~~~powershell
-cargo test --locked
 .\target\release\kiku-model-viewer.exe start .\models\Example.model3.json --session preview --service
 ~~~
+
+</details>
 
 [Exemples pour l’API](../../docs/api.md#first-run) · [Configurer MCP](../../docs/api.md#mcp) · [Confidentialité et sessions](../../docs/api.md#http-and-session-isolation)
 

@@ -16,9 +16,11 @@
 
 **Kiku Model Viewer открывает аватары Live2D в Windows.** Настройте позу, сохраните прозрачный PNG или управляйте той же моделью через клиент MCP. Просмотрщик работает самостоятельно или как служба для [Kiku Discord Studio](https://github.com/levox00/Kiku/blob/main/docs/i18n/README.ru.md).
 
-[![Windows x64](https://img.shields.io/badge/desktop-Windows_x64-555555)](#запуск-в-windows) [![API + MCP](https://img.shields.io/badge/control-API_%2B_MCP-387661)](../../docs/api.md#mcp) [![OBS Virtual Camera](https://img.shields.io/badge/optional-OBS_Virtual_Camera-555555)](#аватар-вместо-камеры)
+**[Запуск в Windows](#запуск-в-windows)** · [Примеры API](../../docs/api.md#first-run) · [Настройка MCP](../../docs/api.md#mcp) · [Подключение Kiku Discord Studio](#подключение-kiku-discord-studio) · [OBS](#аватар-вместо-камеры)
 
-**[Запуск в Windows](#запуск-в-windows)** · [Примеры API](../../docs/api.md#first-run) · [Настройка MCP](../../docs/api.md#mcp) · [Подключение Kiku Discord Studio](#подключение-kiku-discord-studio) · [Задать вопрос](https://github.com/levox00/Kiku/discussions/categories/q-a)
+> **Первый прозрачный PNG**
+>
+> Откройте `.model3.json` из своего экспорта Live2D. Нажмите **Fit**, затем **Save PNG**. На изображении должен остаться только аватар на прозрачном фоне. Настраивать Discord или OBS не нужно.
 
 [![Экспорт Live2D и команды управления в одном сеансе с предпросмотром, прозрачными PNG и виртуальной камерой OBS.](../../docs/media/viewer-flow.svg)](../../docs/api.md)
 
@@ -32,6 +34,12 @@
 git clone https://github.com/levox00/Kiku-Model-Viewer.git
 cd Kiku-Model-Viewer
 cargo build --locked --release
+~~~
+
+Первая команда выводит `Kiku Model Viewer` и номер версии без загрузки модели. Вторая открывает окно просмотра.
+
+~~~powershell
+.\target\release\kiku-model-viewer.exe --version
 .\target\release\kiku-model-viewer.exe
 ~~~
 
@@ -40,6 +48,13 @@ cargo build --locked --release
 - Перетаскивайте мышью для перемещения, прокручивайте колесо для масштаба, тяните правой кнопкой для изменения взгляда. **Fit** восстанавливает кадрирование.
 - Просматривайте параметры, меняйте позу, запускайте клип или анимацию покоя. Доступные настройки зависят от модели.
 - **Save PNG** сохраняет изображение на прозрачном фоне. Через API можно получать прозрачные кадры без элементов интерфейса.
+
+<details>
+<summary>Модель не видна или поза не меняется?</summary>
+
+Оставьте текстуры и `.moc3` по путям, указанным в экспорте. Перед сменой позы [проверьте идентификаторы и диапазоны значений параметров](../../docs/api.md#first-run).
+
+</details>
 
 ## Подключение Kiku Discord Studio
 
@@ -56,12 +71,20 @@ cargo build --locked --release
 
 ## Разработка
 
+~~~powershell
+cargo test --locked
+~~~
+
+<details>
+<summary>Запустить фоновый сеанс</summary>
+
 Замените путь в примере путём к своей модели. [Проверьте сеанс](../../docs/api.md) во втором терминале или клиенте MCP. API слушает локальный петлевой адрес. Перед передачей данных агенту сверьте идентификатор модели и права доступа.
 
 ~~~powershell
-cargo test --locked
 .\target\release\kiku-model-viewer.exe start .\models\Example.model3.json --session preview --service
 ~~~
+
+</details>
 
 [Примеры API](../../docs/api.md#first-run) · [Настройка MCP](../../docs/api.md#mcp) · [Конфиденциальность и сеансы](../../docs/api.md#http-and-session-isolation)
 

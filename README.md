@@ -16,9 +16,11 @@
 
 **Kiku Model Viewer opens your Live2D avatar on Windows.** Adjust a pose, save a transparent PNG or drive the same model from an MCP client. The viewer runs independently or as a service for [Kiku Discord Studio](https://github.com/levox00/Kiku).
 
-[![Windows x64](https://img.shields.io/badge/desktop-Windows_x64-555555)](#try-it-on-windows) [![API + MCP](https://img.shields.io/badge/control-API_%2B_MCP-387661)](docs/api.md#mcp) [![OBS Virtual Camera](https://img.shields.io/badge/optional-OBS_Virtual_Camera-555555)](#use-the-avatar-as-a-camera)
+**[Try it on Windows](#try-it-on-windows)** · [API examples](docs/api.md#first-run) · [MCP setup](docs/api.md#mcp) · [Connect Kiku Discord Studio](#connect-kiku-discord-studio) · [OBS](#use-the-avatar-as-a-camera)
 
-**[Try it on Windows](#try-it-on-windows)** · [API examples](docs/api.md#first-run) · [MCP setup](docs/api.md#mcp) · [Connect Kiku Discord Studio](#connect-kiku-discord-studio) · [Questions](https://github.com/levox00/Kiku/discussions/categories/q-a)
+> **First transparent PNG**
+>
+> Bring your own Live2D export. Open the `.model3.json` file, click **Fit**, then **Save PNG**. The image should show just the avatar on a transparent background. No Discord or OBS setup is needed.
 
 [![A Live2D export and control commands share one session. Outputs include a preview, transparent PNGs and OBS Virtual Camera.](docs/media/viewer-flow.svg)](docs/api.md)
 
@@ -32,6 +34,12 @@ Use Windows x64, stable Rust, MSVC C++ build tools, a Windows SDK and current GP
 git clone https://github.com/levox00/Kiku-Model-Viewer.git
 cd Kiku-Model-Viewer
 cargo build --locked --release
+~~~
+
+The first command below prints `Kiku Model Viewer` and its version without loading a model. The second opens the viewer.
+
+~~~powershell
+.\target\release\kiku-model-viewer.exe --version
 .\target\release\kiku-model-viewer.exe
 ~~~
 
@@ -40,6 +48,13 @@ Select **Open model** and pick an authorized local `.model3.json` export. Keep t
 - Drag to pan, scroll to zoom, right-drag to change gaze and use **Fit** to restore framing.
 - Inspect parameters, apply a pose, play an authored clip or enable idle movement. Available controls depend on the model.
 - Use **Save PNG** to export a transparent model image. API clients can request transparent frames without the desktop controls.
+
+<details>
+<summary>Model missing or pose unchanged?</summary>
+
+Keep textures and the `.moc3` file at the paths listed in the export. For a pose, [inspect the model’s actual parameter IDs and ranges](docs/api.md#first-run) before applying values.
+
+</details>
 
 ## Connect Kiku Discord Studio
 
@@ -56,12 +71,20 @@ You control when to share the local output in Discord. The NV12 feed is opaque. 
 
 ## Development
 
+~~~powershell
+cargo test --locked
+~~~
+
+<details>
+<summary>Start a background session</summary>
+
 Replace the example path with your export. Use a second terminal or an MCP client to [inspect the session](docs/api.md). The API listens on loopback. Check the model identity and permissions before sharing data with an agent.
 
 ~~~powershell
-cargo test --locked
 .\target\release\kiku-model-viewer.exe start .\models\Example.model3.json --session preview --service
 ~~~
+
+</details>
 
 [API examples](docs/api.md#first-run) · [MCP setup](docs/api.md#mcp) · [Privacy and sessions](docs/api.md#http-and-session-isolation)
 

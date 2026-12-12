@@ -16,9 +16,11 @@
 
 **Kiku Model Viewer で Windows 上に Live2D アバターを表示できます。** ポーズを変えたり、透過 PNG を保存したり、同じモデルを MCP クライアントから操作したりできます。単体でも [Kiku Discord Studio](https://github.com/levox00/Kiku/blob/main/docs/i18n/README.ja.md) のサービスとしても動作します。
 
-[![Windows x64](https://img.shields.io/badge/desktop-Windows_x64-555555)](#windows-で試す) [![API + MCP](https://img.shields.io/badge/control-API_%2B_MCP-387661)](../../docs/api.md#mcp) [![OBS Virtual Camera](https://img.shields.io/badge/optional-OBS_Virtual_Camera-555555)](#アバターをカメラとして使う)
+**[Windows で試す](#windows-で試す)** · [API 使用例](../../docs/api.md#first-run) · [MCP 設定](../../docs/api.md#mcp) · [Kiku Discord Studio と連携](#kiku-discord-studio-と連携) · [OBS](#アバターをカメラとして使う)
 
-**[Windows で試す](#windows-で試す)** · [API 使用例](../../docs/api.md#first-run) · [MCP 設定](../../docs/api.md#mcp) · [Kiku Discord Studio と連携](#kiku-discord-studio-と連携) · [質問する](https://github.com/levox00/Kiku/discussions/categories/q-a)
+> **最初の透過 PNG**
+>
+> 自分で書き出した Live2D の `.model3.json` を開き、**Fit**、**Save PNG** の順に押します。透明な背景にアバターだけが残れば成功です。Discord や OBS の設定は不要です。
 
 [![Live2D データと操作コマンドが 1 つのセッションに集まり、プレビュー、透過 PNG、OBS 仮想カメラに出力されます。](../../docs/media/viewer-flow.svg)](../../docs/api.md)
 
@@ -32,6 +34,12 @@ Windows x64、安定版 Rust、MSVC C++ ビルドツール、Windows SDK、最�
 git clone https://github.com/levox00/Kiku-Model-Viewer.git
 cd Kiku-Model-Viewer
 cargo build --locked --release
+~~~
+
+下の最初のコマンドはモデルを読み込まずに `Kiku Model Viewer` とバージョンを表示します。次のコマンドでビューアーが開きます。
+
+~~~powershell
+.\target\release\kiku-model-viewer.exe --version
 .\target\release\kiku-model-viewer.exe
 ~~~
 
@@ -40,6 +48,13 @@ cargo build --locked --release
 - ドラッグで移動、ホイールで拡大縮小、右ドラッグで視線を変更します。**Fit** で表示範囲を戻せます。
 - パラメーターの確認、ポーズの適用、モーションの再生、待機動作の切り替えができます。操作項目はモデルによって異なります。
 - **Save PNG** で背景透過画像を保存します。API からは操作画面を含まない透過フレームを取得できます。
+
+<details>
+<summary>モデルが表示されない、またはポーズが変わらない場合</summary>
+
+テクスチャと `.moc3` は書き出し時に指定された場所に置きます。ポーズを適用する前に[モデルのパラメーター ID と値の範囲を確認](../../docs/api.md#first-run)してください。
+
+</details>
 
 ## Kiku Discord Studio と連携
 
@@ -56,12 +71,20 @@ Discord で共有するタイミングは自分で決められます。NV12 映�
 
 ## 開発
 
+~~~powershell
+cargo test --locked
+~~~
+
+<details>
+<summary>バックグラウンドでセッションを開始</summary>
+
 例のパスを自分の書き出し先に置き換えます。別の端末または MCP クライアントから[セッションを確認](../../docs/api.md)します。API はループバックで待ち受けます。エージェントにデータを渡す前にモデルの識別情報と権限を確認してください。
 
 ~~~powershell
-cargo test --locked
 .\target\release\kiku-model-viewer.exe start .\models\Example.model3.json --session preview --service
 ~~~
+
+</details>
 
 [API 使用例](../../docs/api.md#first-run) · [MCP 設定](../../docs/api.md#mcp) · [プライバシーとセッション](../../docs/api.md#http-and-session-isolation)
 

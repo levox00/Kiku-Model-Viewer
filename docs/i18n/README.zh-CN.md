@@ -16,9 +16,11 @@
 
 **用 Kiku Model Viewer 在 Windows 上打开 Live2D 虚拟形象**。调整姿势、保存透明 PNG，或通过 MCP 客户端控制同一模型。查看器可以独立运行，也可以作为 [Kiku Discord Studio](https://github.com/levox00/Kiku/blob/main/docs/i18n/README.zh-CN.md) 的后台服务。
 
-[![Windows x64](https://img.shields.io/badge/desktop-Windows_x64-555555)](#在-windows-上试用) [![API + MCP](https://img.shields.io/badge/control-API_%2B_MCP-387661)](../../docs/api.md#mcp) [![OBS Virtual Camera](https://img.shields.io/badge/optional-OBS_Virtual_Camera-555555)](#将虚拟形象用作摄像头)
+**[在 Windows 上试用](#在-windows-上试用)** · [API 示例](../../docs/api.md#first-run) · [配置 MCP](../../docs/api.md#mcp) · [连接 Kiku Discord Studio](#连接-kiku-discord-studio) · [OBS](#将虚拟形象用作摄像头)
 
-**[在 Windows 上试用](#在-windows-上试用)** · [API 示例](../../docs/api.md#first-run) · [配置 MCP](../../docs/api.md#mcp) · [连接 Kiku Discord Studio](#连接-kiku-discord-studio) · [提问](https://github.com/levox00/Kiku/discussions/categories/q-a)
+> **导出第一张透明 PNG**
+>
+> 打开你从 Live2D 导出的 `.model3.json` 文件，点击 **Fit**，再点击 **Save PNG**。图片中应该只有角色，背景透明。无需配置 Discord 或 OBS。
 
 [![Live2D 资源和控制命令共用一个会话，可在窗口中预览、导出透明 PNG 或输出到 OBS 虚拟摄像头。](../../docs/media/viewer-flow.svg)](../../docs/api.md)
 
@@ -32,6 +34,12 @@
 git clone https://github.com/levox00/Kiku-Model-Viewer.git
 cd Kiku-Model-Viewer
 cargo build --locked --release
+~~~
+
+下方第一条命令会显示 `Kiku Model Viewer` 和版本号，不加载模型。第二条命令会打开查看器。
+
+~~~powershell
+.\target\release\kiku-model-viewer.exe --version
 .\target\release\kiku-model-viewer.exe
 ~~~
 
@@ -40,6 +48,13 @@ cargo build --locked --release
 - 拖动平移，滚轮缩放，按住右键拖动调整视线。点击 **Fit** 恢复取景。
 - 查看参数、调整姿势、播放预制动画或启用待机动作。可用控件取决于模型。
 - 点击 **Save PNG** 保存透明背景的模型图片。API 客户端可以直接获取不含界面控件的透明帧。
+
+<details>
+<summary>看不到模型或姿势没有变化？</summary>
+
+请保留导出文件中指定的纹理和 `.moc3` 路径。应用姿势前，先[查看模型的参数 ID 和取值范围](../../docs/api.md#first-run)。
+
+</details>
 
 ## 连接 Kiku Discord Studio
 
@@ -56,12 +71,20 @@ Windows 上已安装 **OBS Virtual Camera** 时，可输出 1280 × 720、每秒
 
 ## 开发
 
+~~~powershell
+cargo test --locked
+~~~
+
+<details>
+<summary>启动后台会话</summary>
+
 把示例路径替换为你的导出路径。通过另一个终端或 MCP 客户端[检查会话](../../docs/api.md)。API 监听本机回环地址。向智能体提供数据前，请核实模型标识和访问权限。
 
 ~~~powershell
-cargo test --locked
 .\target\release\kiku-model-viewer.exe start .\models\Example.model3.json --session preview --service
 ~~~
+
+</details>
 
 [API 示例](../../docs/api.md#first-run) · [配置 MCP](../../docs/api.md#mcp) · [隐私与会话](../../docs/api.md#http-and-session-isolation)
 

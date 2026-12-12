@@ -18,13 +18,11 @@
 
 **اعرض شخصية Live2D على Windows باستخدام Kiku Model Viewer.** عدّل وضعيتها أو احفظ صورة PNG بخلفية شفافة أو تحكّم في النموذج نفسه عبر عميل MCP. يعمل العارض مستقلًا أو كخدمة لتطبيق [Kiku Discord Studio](https://github.com/levox00/Kiku/blob/main/docs/i18n/README.ar.md).
 
-<p align="right" dir="ltr">
-  <a href="#التجربة-على-windows"><img alt="Windows x64" src="https://img.shields.io/badge/desktop-Windows_x64-555555"></a>
-  <a href="../../docs/api.md#mcp"><img alt="API + MCP" src="https://img.shields.io/badge/control-API_%2B_MCP-387661"></a>
-  <a href="#استخدام-الشخصية-ككاميرا"><img alt="OBS Virtual Camera" src="https://img.shields.io/badge/optional-OBS_Virtual_Camera-555555"></a>
-</p>
+**[التجربة على Windows](#التجربة-على-windows)** · [أمثلة على الواجهة البرمجية](../../docs/api.md#first-run) · [إعداد MCP](../../docs/api.md#mcp) · [الربط مع Kiku Discord Studio](#الربط-مع-kiku-discord-studio) · [OBS](#استخدام-الشخصية-ككاميرا)
 
-**[التجربة على Windows](#التجربة-على-windows)** · [أمثلة على الواجهة البرمجية](../../docs/api.md#first-run) · [إعداد MCP](../../docs/api.md#mcp) · [الربط مع Kiku Discord Studio](#الربط-مع-kiku-discord-studio) · [أسئلة](https://github.com/levox00/Kiku/discussions/categories/q-a)
+> **أول صورة شفافة بصيغة PNG**
+>
+> افتح ملف `.model3.json` من حزمة Live2D التي صدّرتها. اضغط **Fit** ثم **Save PNG**. ينبغي أن تظهر الشخصية وحدها على خلفية شفافة. لا تحتاج إلى إعداد Discord أو OBS.
 
 </div>
 
@@ -50,6 +48,20 @@
 git clone https://github.com/levox00/Kiku-Model-Viewer.git
 cd Kiku-Model-Viewer
 cargo build --locked --release
+~~~
+
+</div>
+
+<div dir="rtl">
+
+يعرض الأمر الأول اسم `Kiku Model Viewer` ورقم الإصدار دون تحميل نموذج. يفتح الأمر الثاني نافذة العارض.
+
+</div>
+
+<div dir="ltr">
+
+~~~powershell
+.\target\release\kiku-model-viewer.exe --version
 .\target\release\kiku-model-viewer.exe
 ~~~
 
@@ -62,6 +74,13 @@ cargo build --locked --release
 - اسحب لتحريك العرض واستعمل عجلة الفأرة للتقريب أو الإبعاد. اسحب بالزر الأيمن لتغيير اتجاه النظر واضغط **Fit** لاستعادة التأطير.
 - افحص المعاملات أو عدّل الوضعية أو شغّل حركة محفوظة أو فعّل حركة السكون. تختلف الخيارات باختلاف النموذج.
 - اختر **Save PNG** لحفظ صورة شفافة. يمكن طلب إطارات شفافة دون عناصر التحكم عبر الواجهة البرمجية.
+
+<details>
+<summary>هل اختفى النموذج أو بقيت الوضعية كما هي؟</summary>
+
+اترك الخامات وملف `.moc3` في المسارات المحددة في الحزمة. قبل تطبيق وضعية، [تحقّق من معرّفات المعاملات ونطاقات قيمها](../../docs/api.md#first-run).
+
+</details>
 
 ## الربط مع Kiku Discord Studio
 
@@ -78,20 +97,32 @@ cargo build --locked --release
 
 ## التطوير
 
-استبدل مسار المثال بمسار النموذج المصدّر. [افحص الجلسة](../../docs/api.md) من طرفية ثانية أو عميل MCP. تستمع الواجهة البرمجية عبر عنوان الاسترجاع المحلي. تحقّق من هوية النموذج وصلاحياتك قبل مشاركة البيانات مع وكيل.
-
 </div>
 
 <div dir="ltr">
 
 ~~~powershell
 cargo test --locked
-.\target\release\kiku-model-viewer.exe start .\models\Example.model3.json --session preview --service
 ~~~
 
 </div>
 
 <div dir="rtl">
+
+<details>
+<summary>بدء جلسة في الخلفية</summary>
+
+استبدل مسار المثال بمسار النموذج المصدّر. [افحص الجلسة](../../docs/api.md) من طرفية ثانية أو عميل MCP. تستمع الواجهة البرمجية عبر عنوان الاسترجاع المحلي. تحقّق من هوية النموذج وصلاحياتك قبل مشاركة البيانات مع وكيل.
+
+<div dir="ltr">
+
+~~~powershell
+.\target\release\kiku-model-viewer.exe start .\models\Example.model3.json --session preview --service
+~~~
+
+</div>
+
+</details>
 
 [أمثلة على الواجهة البرمجية](../../docs/api.md#first-run) · [إعداد MCP](../../docs/api.md#mcp) · [الخصوصية والجلسات](../../docs/api.md#http-and-session-isolation)
 
