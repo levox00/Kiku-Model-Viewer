@@ -1,24 +1,49 @@
-<img src="lab/viewer/assets/mark.svg" width="72" alt="Kiku Waifu symbol">
+<img src="assets/mark.svg" width="72" alt="Kiku Waifu infinity symbol">
 
-# Kiku Model Viewer · Kotlin edition
+# Kiku Model Viewer
+
+**Preview a local Live2D export, drive it from an AI client and send the avatar to a virtual camera.** The Rust viewer runs on its own or as a background process for Kiku Discord Studio. The display name, currently **Kiku Waifu**, comes from [brand.json](brand.json) at build time.
 
 [Kiku Discord Studio](https://github.com/levox00/Kiku) · [Kiku Waifu](https://github.com/levox00/Kiku-Waifu) · [Kiku Model Viewer](https://github.com/levox00/Kiku-Model-Viewer)
 
-This branch preserves the Windows desktop viewer, local service and Python bridge used before the [Rust edition](https://github.com/levox00/Kiku-Model-Viewer/tree/main). Check out `legacy/kotlin` when a project expects `lab/viewer/viewer.py`. The two editions use separate session stores. Run only one producer for OBS Virtual Camera.
+[Local API and MCP](docs/api.md) · [Studio setup](https://github.com/levox00/Kiku/blob/main/control/docs/KIKU_WAIFU.md) · [Previous Kotlin edition](https://github.com/levox00/Kiku-Model-Viewer/tree/legacy/kotlin)
 
-## Run locally
+## Try it on Windows
 
-Use a Windows x64 desktop with OpenGL 4.5, JDK 21, Python 3.11 or newer and an authorized local copy of the required JVM libraries. Set `JAVA_HOME` to the JDK folder. Set `KIKU_KOTLIN_LIB` to the `kotlinc/lib` folder of Kotlin 2.4.10 and `KIKU_VIEWER_JARS` to your local PSD2Live 3.9.0 `jars` folder. The launcher selects its dependencies by prefix in [viewer.py](lab/viewer/viewer.py). The camera uses JNA 5.18.0. No external runtime, SDK, model, key or license grant for third-party software is bundled here.
+Use a recent stable Rust toolchain for Windows x64, MSVC C++ build tools, a Windows SDK and a GPU with current drivers. The model renderer uses [Mocari 0.4.3](https://crates.io/crates/mocari/0.4.3) and wgpu. The desktop uses egui. Cargo downloads dependencies on the first build.
 
 ~~~powershell
-python lab/viewer/viewer.py build
-python lab/viewer/viewer.py start .\models\Example.model3.json
+cargo build --locked --release
+.\target\release\kiku-model-viewer.exe
 ~~~
 
-To pick a local export, open [Model Viewer.cmd](tools/Model%20Viewer.cmd). The viewer loads the matching MOC3 and textures. Drag to pan, scroll to zoom and press **R** to reset. **OBS Virtual Camera → Start** sends model video to the existing Windows filter. The camera starts off. Use **Stop** before closing a call.
+Select **Open model** and pick an authorized local `.model3.json` export. Keep the referenced `.moc3`, textures, motions and expressions in their original relative locations. No model or SDK is included. The standalone viewer needs neither Python nor Java.
+
+- Drag to pan, scroll to zoom, right-drag to change gaze and use **Fit** to restore framing.
+- Inspect parameters, apply a pose, play an authored clip or enable idle movement. Available controls depend on the model.
+- Use **Save PNG** to export a transparent model image. API clients can request transparent frames without the desktop controls.
+
+## Connect Kiku Discord Studio
+
+1. Build the release executable above. Keep it in `target/release`.
+2. In [Kiku](https://github.com/levox00/Kiku), open **Companion → Kiku Waifu → Link viewer** and choose [viewer.py](viewer.py) at the root of this checkout. Only link code you trust.
+3. Choose a model, click **Start service** and use **Test movement**. **Open window** shows the same session. Closing that window hides it. **Stop service** closes the session and releases its camera.
+
+Studio uses its existing Python environment for the small adapter. The Rust process owns the model, playback, API, preview frames and camera. Each Studio session starts with the camera off.
+
+## Use the avatar as a camera
+
+On Windows, the viewer can send 1280 × 720 video at 30 fps through an existing **OBS Virtual Camera** installation. Close any other producer for that device. Choose a background in the viewer, then press **Start OBS Virtual Camera**. In the Discord desktop client select **OBS Virtual Camera** as your video device. Stop the output in the viewer or Studio when finished.
+
+This is local video output. You decide when to share it in Discord. The NV12 camera feed has an opaque background. Choose **Chroma green** for a downstream color key or use the transparent PNG frames for compositing.
 
 ## Development
 
-[Local API, Studio integration and tests](docs/integration.md) · [Rust API](https://github.com/levox00/Kiku-Model-Viewer/blob/main/docs/api.md)
+~~~powershell
+cargo test --locked
+.\target\release\kiku-model-viewer.exe start .\models\Example.model3.json --session preview --service
+~~~
 
-This source snapshot keeps the original playback, inspection, physics, frame capture and service logic. The public test suite uses synthetic inputs. Local lab-only model comparisons and their data were left out. Runtime paths can be set using the variables above.
+Use a second terminal or an MCP client to [inspect and control the session](docs/api.md). Motion playback, expressions, tracking, speech amplitude, physics, replay and capture share the same state. The API listens on loopback. Review the [privacy notes](docs/api.md#http-and-session-isolation) before exposing model data to an agent.
+
+The Windows checks covered one local export, the Studio helper, CLI, MCP, transparent frames and the OBS device. Compatibility varies by export. Per-mesh selection overlays and whole-window captures remain in the [Kotlin edition](https://github.com/levox00/Kiku-Model-Viewer/tree/legacy/kotlin). For character creation and movement planning, start with [Kiku Waifu](https://github.com/levox00/Kiku-Waifu).

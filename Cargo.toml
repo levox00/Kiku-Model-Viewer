@@ -1,0 +1,36 @@
+[package]
+name = "kiku-model-viewer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Local model viewer and virtual camera for Kiku"
+repository = "https://github.com/levox00/Kiku-Model-Viewer"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+directories = "6"
+eframe = { version = "=0.31.1", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+fs2 = "0.4"
+image = { version = "0.25", default-features = false, features = ["png"] }
+mocari = { version = "=0.4.3", features = ["wgpu"] }
+pollster = "0.4"
+rand = "0.8"
+rfd = "0.15.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tiny_http = "0.12"
+wgpu = "30.0"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+ "Win32_Foundation", "Win32_Security", "Win32_Security_Cryptography",
+ "Win32_System_Memory", "Win32_System_Registry", "Win32_System_Performance"
+] }
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+strip = true
